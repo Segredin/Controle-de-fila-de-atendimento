@@ -1,0 +1,73 @@
+from colorama import init,Fore
+init(autoreset=True)
+
+
+class Client:
+    def __init__(self, name, ticket):
+        self.name = name
+        self.ticket = ticket
+        
+class QueueSystem:
+    def __init__(self):
+        self.queue = []
+        self.history = []
+        self.ticket_counter = 1
+
+    def add_client(self, name):
+        cliente = Client(name, self.ticket_counter)
+        self.queue.append(cliente)
+        print(f"Cliente {name} adicionado à fila com senha {self.ticket_counter}")
+        self.ticket_counter += 1
+
+    def proximo(self):
+        if not self.queue:
+            print("Fila vazia!")
+            return
+        cliente = self.queue.pop(0)
+        self.history.append(cliente)
+        print(f"Chamando: {cliente.name} (Senha {cliente.ticket})")
+
+    def ver_lista(self):
+        if not self.queue:
+            print("Fila vazia!")
+            return
+        print("\nFila atual:")
+        for cliente in self.queue:
+            print(f"Senha {cliente.ticket}: ({cliente.name})")
+
+    def historico(self):
+        if not self.history:
+            print("Nenhum atendimento registrado!")
+            return
+        print("\nHistórico de atendimentos:")
+        for cliente in self.history:
+            print(f"Senha {cliente.ticket}: ({cliente.name})")
+
+def main():
+    system = QueueSystem()
+    while True:
+        print(Fore.LIGHTBLUE_EX +"\n=== Sistema de Controle de Fila ===")
+        print(Fore.CYAN +"1." ,"Cadastrar cliente")
+        print(Fore.CYAN +"2." ,"Chamar próximo cliente")
+        print(Fore.CYAN +"3." ,"Visualizar fila")
+        print(Fore.CYAN +"4." ,"Visualizar histórico")
+        print(Fore.RED +"5." ,"Sair")
+        option = input("Escolha uma opção (1-5): ")
+
+        if option == "1":
+            name = input("Digite o nome do cliente: ")
+            system.add_client(name)
+        elif option == "2":
+            system.proximo()
+        elif option == "3":
+            system.ver_lista()
+        elif option == "4":
+            system.historico()
+        elif option == "5":
+            print("Saindo da fila!...")
+            break
+        else:
+            print("Opção inválida! Tente novamente.")
+
+if __name__ == "__main__":
+    main()
